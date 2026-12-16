@@ -277,7 +277,7 @@ export default function BusScheduleApp() {
   }, [origin, destination, selectedDay, festiuBcn, isInitialized])
 
   const canSearch = Boolean(origin && destination)
-  const canReset = Boolean(origin || destination || festiuBcn || selectedDay !== getCurrentDay())
+  const canReset = isInitialized && Boolean(origin || destination || festiuBcn || selectedDay !== getCurrentDay())
   const routeSummary = origin && destination
     ? `${origin} → ${destination}`
     : 'Selecciona un origen i una destinació'
@@ -440,10 +440,20 @@ export default function BusScheduleApp() {
             </div>
 
             <div className="pt-2 text-xs text-muted-foreground">
-              <p>Avui és <span className="font-medium text-foreground">{dayInfo.today}</span> ({dayInfo.dateStr})</p>
-              <p>Consulta: <span className="font-medium text-foreground">{selectedDay}</span> · <span className="font-medium text-foreground">{dayInfo.selectedCategory}</span></p>
-              {!dayInfo.isSelectedToday && (
-                <p>Per dies futurs només es mostra l&apos;hora programada (sense compte enrere).</p>
+              {/* The page is prerendered at build time: date-dependent text waits for the client. */}
+              {isInitialized ? (
+                <>
+                  <p>Avui és <span className="font-medium text-foreground">{dayInfo.today}</span> ({dayInfo.dateStr})</p>
+                  <p>Consulta: <span className="font-medium text-foreground">{selectedDay}</span> · <span className="font-medium text-foreground">{dayInfo.selectedCategory}</span></p>
+                  {!dayInfo.isSelectedToday && (
+                    <p>Per dies futurs només es mostra l&apos;hora programada (sense compte enrere).</p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p>&nbsp;</p>
+                  <p>&nbsp;</p>
+                </>
               )}
             </div>
           </div>
