@@ -1,69 +1,45 @@
-# Bus Schedule App - Busos del Penedès
+# BusosPenedès
 
-## Overview
+Bus timetables between the Alt Penedès and Barcelona, built to be checked on a phone while you wait at the stop. Pick where you are and where you are going, and it shows the next three buses with a live countdown.
 
-This project is a React-based web application that provides bus schedules for the Penedès region. It allows users to check bus timings between different origins and destinations, view upcoming buses, and see full daily schedules.
+**Live:** [busos-alco.vercel.app](https://busos-alco.vercel.app) (the interface is in Catalan)
 
-## Features
+<p align="center">
+  <img src="docs/screenshot.png" width="320" alt="Next buses from Sants to Vilafranca with a countdown for each one">
+</p>
 
-- Select origin and destination from available options
-- Swap origin and destination with a single click
-- View the next 3 upcoming buses
-- Choose a specific day of the week to check schedules
-- Display full daily schedules
-- Detect user's location to suggest the nearest origin
-- Responsive design for various screen sizes
+## What it does
 
-## Technologies Used
+- **Next three buses** for the chosen route, each with a countdown that changes colour as departure gets close.
+- **The right timetable without thinking about it.** Weekdays, Saturdays, Sundays and holidays, plus the August weekday timetable, chosen from the date. A "holiday in Barcelona?" switch covers local holidays.
+- **Full timetable** for any day of the week.
+- **Nearest stop** from your location, so you don't have to pick the origin.
+- **Swap** origin and destination with one tap for the way back.
+- **Remembers your last search**, and every search has its own link (`?o=…&d=…&day=…`), so you can bookmark your usual trip.
+- **No server.** All timetables ship with the app, so results are instant. Light and dark theme.
 
-- React
-- Next.js
-- TypeScript
-- Framer Motion for animations
-- Lucide React for icons
-- Tailwind CSS for styling
-- shadcn/ui components
+## How it works
 
-## Setup and Installation
+- A Next.js app with every route prerendered as static content.
+- Stops and routes live in [`busos/src/app/data/rutes.json`](busos/src/app/data/rutes.json) and timetables in [`busos/src/app/data/horaris.json`](busos/src/app/data/horaris.json): 8 routes between Sants, three stops on Avinguda Diagonal and Vilafranca bus station.
+- All the schedule logic is in [`busos/src/lib/schedule/scheduleService.ts`](busos/src/lib/schedule/scheduleService.ts): picking the timetable for the date, the upcoming buses, the full day and the nearest stop. It is covered by tests with Node's built-in test runner.
 
-1. Clone the repository:
-   ```
-   git clone [repository-url]
-   ```
+## Stack
 
-2. Navigate to the project directory:
-   ```
-   cd bus-schedule-app
-   ```
+Next.js 14 · React · TypeScript · Tailwind CSS · shadcn/ui · Lucide
 
-3. Install dependencies:
-   ```
-   npm install
-   ```
+## Run it locally
 
-4. Run the development server:
-   ```
-   npm run dev
-   ```
+The app lives in `busos/` and needs Node 24.
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to view the app.
-
-## Data Structure
-
-The app uses two main data files:
-
-- `horaris.json`: Contains the schedules for each route
-- `rutes.json`: Contains information about available routes, including origins and destinations
-
-## Components
-
-- `BusScheduleApp`: The main component that renders the entire application
-- UI components from shadcn/ui library (Button, Select, etc.)
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+```bash
+cd busos
+npm install
+npm run dev     # http://localhost:3000
+npm test        # schedule logic
+npm run build
+```
 
 ## License
 
-MIT License
+MIT, see [LICENSE](LICENSE).
