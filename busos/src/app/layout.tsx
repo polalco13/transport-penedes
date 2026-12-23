@@ -16,9 +16,6 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Busos Penedès",
   description: "Done by @pol.alco",
-  icons: {
-    icon: '/logo.png',
-  },
 };
 
 export default function RootLayout({
