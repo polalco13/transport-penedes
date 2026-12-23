@@ -1,5 +1,7 @@
 # BusosPenedès
 
+[![CI](https://github.com/polalco13/transport-penedes/actions/workflows/ci.yml/badge.svg)](https://github.com/polalco13/transport-penedes/actions/workflows/ci.yml)
+
 Bus timetables between the Alt Penedès and Barcelona, built to be checked on a phone while you wait at the stop. Pick where you are and where you are going, and it shows the next three buses with a live countdown.
 
 **Live:** [busos-alco.vercel.app](https://busos-alco.vercel.app) (the interface is in Catalan)
